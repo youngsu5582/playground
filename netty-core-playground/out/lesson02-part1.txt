@@ -1,0 +1,13 @@
+JVM 옵션: -XX:MaxDirectMemorySize=64m
+
+=== 파트 1: JDK 의 계산 — 직접 버퍼 하나마다 한도에 계상된다 ===
+시작   | JDK 예약량 = 0.00 MiB
+8 MiB 버퍼 1개 할당 | JDK 예약량 = 8.00 MiB
+8 MiB 버퍼 2개 할당 | JDK 예약량 = 16.00 MiB
+8 MiB 버퍼 3개 할당 | JDK 예약량 = 24.00 MiB
+-- 한도를 넘을 때까지 8 MiB 씩 계속 할당 (참조를 쥐고 있다)
+할당 성공 개수 = 8  (64.00 MiB)
+OOM 메시지     = Cannot reserve 8388608 bytes of direct buffer memory (allocated: 67108864, limit: 67108864)
+실패한 할당 1회에 걸린 시간 = 539 ms  (JDK 가 GC 를 한 번 돌리고 잠깐씩 기다린 뒤 포기한다)
+-- 참조를 모두 놓고 GC 를 돌리면?
+참조 해제 + GC 후 | JDK 예약량 = 0.00 MiB  (JDK 직접 버퍼는 GC 가 회수한다)

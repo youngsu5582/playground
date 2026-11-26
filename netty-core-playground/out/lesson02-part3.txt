@@ -1,0 +1,8 @@
+JVM 옵션: -XX:MaxDirectMemorySize=64m
+
+=== 파트 3: 우리 사건의 재현 — 풀을 한도까지 채우면 ===
+16 KiB 버퍼 4096개를 쥔 상태에서 실패
+Netty 상자 총량 = 64.00 MiB , JDK 예약량 = 64.00 MiB
+OOM 메시지 = Cannot reserve 524288 bytes of direct buffer memory (allocated: 67108865, limit: 67108864)
+-> 새 상자(0.50 MiB)를 예약하려는데 '한도 - 이미 예약량' 이 그보다 작아서 실패한다.
+   운영 로그의 'Cannot reserve 524288 bytes of direct buffer memory' 와 같은 모양이다.
