@@ -1,0 +1,6 @@
+terraform/.terraform/
+terraform/.terraform.lock.hcl
+terraform/*.tfstate*
+terraform/terraform.tfvars
+terraform/build/
+app/node_modules/

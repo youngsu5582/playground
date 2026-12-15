@@ -1,0 +1,6 @@
+services:
+  lambda:
+    build: ./app
+    container_name: lambda-freeze
+    ports:
+      - "${LAMBDA_PORT:-9000}:8080"

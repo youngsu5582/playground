@@ -1,0 +1,10 @@
+{
+  "name": "lambda-freeze-playground-app",
+  "private": true,
+  "description": "lib-leak 모드 전용 의존성 — 사건 때와 같은 웹훅 라이브러리 버전을 고정한다 (실제 Lambda zip 에만 들어간다)",
+  "dependencies": {
+    "request": "2.88.2",
+    "requestretry": "1.13.0",
+    "slack-node": "0.1.8"
+  }
+}
